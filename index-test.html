@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TEST – Countdown für Michel 🎂</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f0c29">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Michel 15 🎂">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="selfie.jpeg">
+<style>
+  body { margin:0; min-height:100vh; background:linear-gradient(135deg,#0f0c29,#302b63,#24243e,#4a154b); background-size:400% 400%; animation:bg 12s ease infinite; color:white; font-family:Arial,sans-serif; text-align:center; padding:25px 15px; overflow-x:hidden; box-sizing:border-box; position:relative; perspective:1000px; }
+  @keyframes bg { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+  .orb { position:fixed; border-radius:50%; filter:blur(70px); opacity:0.55; z-index:0; pointer-events:none; animation:floatOrb 10s ease-in-out infinite alternate; }
+  .orb1 { width:280px; height:280px; background:#ec4899; top:-40px; left:-60px; }
+  .orb2 { width:320px; height:320px; background:#8b5cf6; bottom:-60px; right:-60px; animation-delay:-4s; }
+  .orb3 { width:220px; height:220px; background:#f59e0b; top:45%; left:55%; animation-delay:-7s; }
+  @keyframes floatOrb { 0%{transform:translate(0,0) scale(1)} 100%{transform:translate(40px,-50px) scale(1.2)} }
+  .spark { position:fixed; bottom:-10px; width:4px; height:4px; background:#fde047; border-radius:50%; box-shadow:0 0 10px #fde047,0 0 20px #ec4899; pointer-events:none; z-index:0; animation:rise linear forwards; }
+  @keyframes rise { 0%{transform:translateY(0) scale(1);opacity:0.9} 100%{transform:translateY(-110vh) scale(0.2);opacity:0} }
+  #fx-canvas { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:4; }
+  .card { position:relative; z-index:2; background:rgba(15,15,30,0.55); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,0.22); border-radius:25px; padding:25px 18px; max-width:520px; margin:0 auto; box-shadow:0 25px 60px rgba(0,0,0,0.6),0 0 30px rgba(236,72,153,0.25); transition:transform 0.15s ease-out; transform-style:preserve-3d; }
+  h1 { font-size:32px; margin:10px 0 15px; text-shadow:0 0 15px rgba(253,224,71,0.5); }
+  .emoji-banner { font-size:65px; animation:bounce 1.5s infinite; }
+  #geburtstags-ueberraschung { display:none; animation:popIn 0.8s ease-out forwards; }
+  @keyframes popIn { 0%{opacity:0;transform:scale(0.8)} 100%{opacity:1;transform:scale(1)} }
+  .foto-rahmen { width:140px; height:140px; margin:0 auto 10px; border-radius:50%; border:4px solid #fde047; box-shadow:0 0 25px rgba(253,224,71,0.6); overflow:hidden; animation:bounce 2s infinite; }
+  .foto-rahmen img { width:100%; height:100%; object-fit:cover; object-position:center 20%; }
+  .foto-slider { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; padding:8px 12% 12px; -webkit-overflow-scrolling:touch; outline:none; }
+  .foto-slider::-webkit-scrollbar { height:6px; }
+  .foto-slider::-webkit-scrollbar-thumb { background:rgba(255,255,255,0.4); border-radius:10px; }
+  .foto-slider img { flex:0 0 76%; height:200px; object-fit:contain; background:rgba(0,0,0,0.45); border-radius:16px; border:2px solid rgba(255,255,255,0.35); box-shadow:0 8px 20px rgba(0,0,0,0.4); scroll-snap-align:center; scroll-snap-stop:always; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+  .box { display:inline-block; background:white; color:#111; padding:16px 10px; margin:6px; border-radius:20px; min-width:78px; box-shadow:0 10px 25px rgba(0,0,0,0.4); transform:rotate(-2deg); }
+  .box:nth-child(2){ transform:rotate(2deg); background:#fef08a; }
+  .box:nth-child(3){ transform:rotate(-1deg); background:#fbcfe8; }
+  .box:nth-child(4){ transform:rotate(2deg); background:#a7f3d0; }
+  .zahl { font-size:36px; font-weight:900; font-variant-numeric:tabular-nums; }
+  .text { font-size:12px; font-weight:bold; text-transform:uppercase; }
+  #fertig { font-size:26px; font-weight:bold; color:#fde047; margin:8px 0 12px; text-shadow:0 0 15px rgba(253,224,71,0.6); }
+  .confetti { position:fixed; top:-10px; font-size:22px; animation:fall linear forwards; pointer-events:none; z-index:3; }
+  @keyframes fall { to { transform:translateY(110vh) rotate(720deg); opacity:0; } }
+  #alarm-btn { margin-top:15px; padding:12px 20px; font-size:15px; font-weight:bold; color:#111; background:linear-gradient(135deg,#fde047,#f59e0b); border:none; border-radius:50px; cursor:pointer; box-shadow:0 5px 20px rgba(253,224,71,0.4); transition:transform 0.2s; }
+  #alarm-btn:active { transform:scale(0.95); }
+</style>
+</head>
+<body>
+<div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+<canvas id="fx-canvas"></canvas>
+<div class="card" id="main-card">
+  <div id="countdown-emojis" class="emoji-banner">🎂🔥</div>
+  <div id="geburtstags-ueberraschung">
+    <div class="foto-rahmen"><img src="selfie.jpeg" alt="Michel und Jacques"></div>
+    <p id="fertig">HAPPY BIRTHDAY MICHEL! 🎉🎂🔥</p>
+    <div class="foto-slider" id="slider" tabindex="0">
+      <img src="strand.jpeg" alt="Strand"><img src="bild1.jpeg" alt="Bild 1"><img src="bild2.jpeg" alt="Bild 2"><img src="bild3.jpeg" alt="Bild 3"><img src="bild4.jpeg" alt="Bild 4"><img src="bild5.jpeg" alt="Bild 5"><img src="bild6.jpeg" alt="Bild 6"><img src="bild8.jpeg" alt="Bild 8"><img src="bild9.jpeg" alt="Bild 9">
+    </div>
+  </div>
+  <h1 id="haupttitel">NICHT MEHR LANGE... ⏳🔥</h1>
+  <div id="timer-boxen" style="margin-bottom:10px;">
+    <div class="box"><div class="zahl" id="tage">00</div><div class="text">Tage</div></div>
+    <div class="box"><div class="zahl" id="stunden">00</div><div class="text">Stunden</div></div>
+    <div class="box"><div class="zahl" id="minuten">00</div><div class="text">Minuten</div></div>
+    <div class="box"><div class="zahl" id="sekunden">10</div><div class="text">Sekunden</div></div>
+  </div>
+  <button id="alarm-btn" onclick="alarmAktivieren()">🔔 5-Minuten-Alarm aktivieren</button>
+  <p style="font-size:19px; font-weight:bold; margin-top:15px;">Dein bester Freund Jacques ❤️</p>
+</div>
+<script>
+  const geburtstag = new Date(Date.now() + 10000);
+  const emojis = ["🎉","🎊","🎂","🔥","⭐","💜","🎈"];
+  const colors = ["#fde047","#ec4899","#38bdf8","#a855f7","#34d399"];
+  let alarm5MinGesendet = false;
+  let alarmStartGesendet = false;
+  let swReg = null;
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').then(reg => { swReg = reg; }).catch(()=>{});
+  }
+
+  function sendePush(titel, nachricht) {
+    if (!("Notification" in window) || Notification.permission !== "granted") return;
+    if (swReg && swReg.showNotification) {
+      swReg.showNotification(titel, { body: nachricht, icon: "selfie.jpeg", badge: "selfie.jpeg" });
+    } else {
+      new Notification(titel, { body: nachricht, icon: "selfie.jpeg" });
+    }
+  }
+
+  function alarmAktivieren() {
+    if (!("Notification" in window)) {
+      alert("Dein Browser unterstützt leider keine Benachrichtigungen.");
+      return;
+    }
+    Notification.requestPermission().then(permission => {
+      const btn = document.getElementById("alarm-btn");
+      if (permission === "granted") {
+        btn.innerText = "✅ Alarm für die letzten 5 Sek. aktiv!";
+        btn.style.background = "#34d399";
+        sendePush("Test-Alarm aktiv! 🔔", "Bei 5 Sekunden Restzeit kommt die nächste Nachricht!");
+      } else {
+        btn.innerText = "❌ Benachrichtigungen blockiert";
+      }
+    });
+  }
+
+  if ("Notification" in window && Notification.permission === "granted") {
+    const btn = document.getElementById("alarm-btn");
+    btn.innerText = "✅ Alarm für die letzten 5 Sek. aktiv!";
+    btn.style.background = "#34d399";
+  }
+
+  setInterval(() => { const s=document.createElement("div"); s.className="spark"; s.style.left=Math.random()*100+"vw"; s.style.animationDuration=(4+Math.random()*4)+"s"; document.body.appendChild(s); setTimeout(()=>s.remove(),8000); }, 300);
+  function konfetti() { for(let i=0;i<80;i++){ const s=document.createElement("div"); s.className="confetti"; s.innerText=emojis[Math.floor(Math.random()*emojis.length)]; s.style.left=Math.random()*100+"vw"; s.style.animationDuration=(2+Math.random()*2)+"s"; document.body.appendChild(s); setTimeout(()=>s.remove(),4000); } }
+  const canvas=document.getElementById("fx-canvas"), ctx=canvas.getContext("2d"), card=document.getElementById("main-card"), slider=document.getElementById("slider");
+  let particles=[], fireworksActive=false;
+  function resize(){ canvas.width=window.innerWidth; canvas.height=window.innerHeight; }
+  window.addEventListener("resize", resize); resize();
+  function spawnTrail(x, y) {
+    for(let i=0;i<4;i++){ const a=Math.random()*Math.PI*2, sp=0.5+Math.random()*2.5; particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,size:3+Math.random()*4,alpha:1,gravity:0.01,color:colors[Math.floor(Math.random()*colors.length)]}); }
+    card.style.transform=`rotateX(${((y/window.innerHeight)-0.5)*-10}deg) rotateY(${((x/window.innerWidth)-0.5)*10}deg)`;
+  }
+  const resetTilt=()=>card.style.transform="rotateX(0deg) rotateY(0deg)";
+  window.addEventListener("mousemove", e=>spawnTrail(e.clientX,e.clientY));
+  window.addEventListener("mouseleave", resetTilt);
+  window.addEventListener("touchmove", e=>{ for(let i=0;i<e.touches.length;i++) spawnTrail(e.touches[i].clientX,e.touches[i].clientY); }, {passive:true});
+  window.addEventListener("touchend", resetTilt);
+  window.addEventListener("keydown", e=>{
+    if(document.getElementById("geburtstags-ueberraschung").style.display==="block"){
+      const step = slider.querySelector("img").offsetWidth + 12;
+      if(e.key==="ArrowRight"){ e.preventDefault(); slider.scrollBy({left:step, behavior:"smooth"}); }
+      if(e.key==="ArrowLeft"){ e.preventDefault(); slider.scrollBy({left:-step, behavior:"smooth"}); }
+    }
+  });
+  function startFireworks() {
+    if(fireworksActive) return; fireworksActive=true;
+    setInterval(()=>{ const x=Math.random()*canvas.width, y=Math.random()*(canvas.height*0.5), c=colors[Math.floor(Math.random()*colors.length)]; for(let i=0;i<35;i++){ const a=(Math.PI*2*i)/35, sp=1+Math.random()*3.5; particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,size:3,alpha:1,gravity:0.04,color:c}); } }, 900);
+  }
+  function animateFX() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for(let i=particles.length-1;i>=0;i--){ const p=particles[i]; p.x+=p.vx; p.y+=p.vy; p.vy+=p.gravity; p.alpha-=0.02; p.size*=0.97; if(p.alpha<=0){particles.splice(i,1);continue;} ctx.save(); ctx.globalAlpha=p.alpha; ctx.shadowBlur=12; ctx.shadowColor=p.color; ctx.fillStyle=p.color; ctx.beginPath(); ctx.arc(p.x,p.y,Math.max(0.5,p.size),0,Math.PI*2); ctx.fill(); ctx.restore(); }
+    requestAnimationFrame(animateFX);
+  }
+  animateFX();
+  function update() {
+    const rest = geburtstag - new Date();
+    if (rest > 0 && rest <= 5000 && !alarm5MinGesendet) {
+      alarm5MinGesendet = true;
+      sendePush("⏳ NUR NOCH 5 MINUTEN, MICHEL!", "Mach dich bereit – gleich wirst du 15! 🔥🎂");
+    }
+    if (rest <= 0) {
+      clearInterval(timer);
+      if (!alarmStartGesendet) {
+        alarmStartGesendet = true;
+        sendePush("🎉 HAPPY BIRTHDAY MICHEL! 🎂", "Du bist jetzt 15! Öffne schnell die App für deine Überraschung!");
+      }
+      document.getElementById("countdown-emojis").style.display="none";
+      document.getElementById("timer-boxen").style.display="none";
+      document.getElementById("alarm-btn").style.display="none";
+      document.getElementById("haupttitel").innerText="ENDLICH 15! 🥳🔥";
+      document.getElementById("geburtstags-ueberraschung").style.display="block";
+      konfetti(); startFireworks(); return;
+    }
+    document.getElementById("sekunden").innerText = String(Math.ceil(rest/1000)).padStart(2,'0');
+  }
+  const timer = setInterval(update, 200); update();
+</script>
+</body>
+</html>

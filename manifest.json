@@ -1,0 +1,15 @@
+{
+  "name": "Countdown für Michel",
+  "short_name": "Michel 15 🎂",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#0f0c29",
+  "theme_color": "#0f0c29",
+  "icons": [
+    {
+      "src": "selfie.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
