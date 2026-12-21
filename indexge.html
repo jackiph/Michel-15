@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dein Geschenk, Michel 🎟️</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #1e293b 0%, #0f172a 60%, #090d16 100%);
+    color: #f8fafc;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    text-align: center;
+    padding: 30px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+  .card {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 24px;
+    padding: 36px 24px;
+    max-width: 440px;
+    width: 100%;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  }
+  h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #f3e5ab;
+    margin: 12px 0;
+    letter-spacing: 0.3px;
+  }
+  p {
+    color: #cbd5e1;
+    line-height: 1.5;
+  }
+  .btn {
+    margin-top: 22px;
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #0f172a;
+    background: linear-gradient(135deg, #f3e5ab, #d4af37);
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.35);
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  #ticket-box {
+    display: none;
+    animation: fadeIn 0.9s ease-out forwards;
+  }
+  @keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  .ticket-card {
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    border-radius: 18px;
+    padding: 24px 18px;
+    margin-top: 18px;
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    box-shadow: inset 0 0 20px rgba(212, 175, 55, 0.08);
+    position: relative;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #d4af37;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+  .artist {
+    margin: 6px 0 14px;
+    font-size: 26px;
+    letter-spacing: 1px;
+    color: #ffffff;
+  }
+  .info-row {
+    margin: 6px 0;
+    font-size: 16px;
+    color: #e2e8f0;
+  }
+  .seat-box {
+    margin-top: 18px;
+    padding: 12px 14px;
+    background: rgba(15, 23, 42, 0.75);
+    border-radius: 12px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+  }
+  .seat-details {
+    font-size: 15px;
+    font-weight: 600;
+    color: #f3e5ab;
+    margin: 0 0 4px;
+  }
+  .seat-companion {
+    font-size: 13px;
+    color: #94a3b8;
+    margin: 0;
+  }
+  .gold-dot {
+    position: fixed;
+    top: -10px;
+    width: 6px;
+    height: 6px;
+    background: #d4af37;
+    border-radius: 50%;
+    opacity: 0.7;
+    animation: slowFall linear forwards;
+    pointer-events: none;
+  }
+  @keyframes slowFall {
+    to { transform: translateY(105vh); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div id="start-ansicht">
+    <div style="font-size:48px; opacity:0.9;">🔓</div>
+    <h1>Labyrinth gelöst</h1>
+    <p style="font-size:16px;">Stark gemacht, Michel. Hier wartet dein eigentliches Geburtstagsgeschenk auf dich.</p>
+    <button class="btn" onclick="enthuellen()">Geschenk ansehen</button>
+  </div>
+
+  <div id="ticket-box">
+    <span class="badge">Live Konzert</span>
+    <h1>Dein Konzert-Ticket</h1>
+    <div class="ticket-card">
+      <h2 class="artist">XAVIER NAIDOO</h2>
+      <p class="info-row">10. März 2027</p>
+      <p class="info-row">LANXESS arena · Köln</p>
+      <div class="seat-box">
+        <p class="seat-details">Block 608 · Reihe 1 · Platz 14, 15 oder 16</p>
+        <p class="seat-companion">Wir gehen zusammen mit meinem Papa</p>
+      </div>
+    </div>
+    <p style="font-size:16px; font-weight:600; color:#f3e5ab; margin-top:20px;">Alles Gute zum Geburtstag Michel, wünscht dir dein Jacques </p>
+  </div>
+</div>
+
+<script>
+  function enthuellen() {
+    document.getElementById("start-ansicht").style.display = "none";
+    document.getElementById("ticket-box").style.display = "block";
+    
+    for (let i = 0; i < 35; i++) {
+      const dot = document.createElement("div");
+      dot.className = "gold-dot";
+      dot.style.left = Math.random() * 100 + "vw";
+      dot.style.animationDuration = (3 + Math.random() * 3) + "s";
+      dot.style.animationDelay = (Math.random() * 0.8) + "s";
+      document.body.appendChild(dot);
+      setTimeout(() => dot.remove(), 6500);
+    }
+  }
+</script>
+</body>
+</html>
